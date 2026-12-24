@@ -20,7 +20,7 @@ expected on new sites, not a bug, and extend the regexes as you hit them.
 """
 import re
 
-from models import Ingredient, Macros, Recipe
+from .models import Ingredient, Macros, Recipe
 
 UNIT_WORDS = r"(g|kg|ml|l|litres?|liters?|tsp|tbsp|cup|cups|oz|lb|each)"
 

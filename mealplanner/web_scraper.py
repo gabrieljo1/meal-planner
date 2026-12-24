@@ -21,7 +21,7 @@ Requires: pip install requests beautifulsoup4
 import json
 import re
 
-from models import Macros, Recipe
+from .models import Macros, Recipe
 
 
 def fetch_recipe_from_url(url: str) -> Recipe:
@@ -165,13 +165,18 @@ def _recipe_from_jsonld(data: dict, source: str) -> Recipe:
 # reuse the same line-parsing logic as the text parser — JSON-LD
 # ingredient lines look like "600g chicken breast, sliced in half",
 # same shape as what text_parser.py already handles
-from text_parser import _parse_one_ingredient_line as _parse_jsonld_ingredient_line  # noqa: E402
+from .text_parser import _parse_one_ingredient_line as _parse_jsonld_ingredient_line  # noqa: E402
 
-if __name__ == "__main__":
+
+def main():
     import sys
     if len(sys.argv) != 2:
-        print("Usage: python3 web_scraper.py <recipe url>")
+        print("Usage: python -m mealplanner fetch <recipe url>")
         sys.exit(1)
     r = fetch_recipe_from_url(sys.argv[1])
     print(f"{r.title} — {r.servings} servings, {len(r.ingredients)} ingredients, "
           f"{len(r.method_steps)} steps")
+
+
+if __name__ == "__main__":
+    main()

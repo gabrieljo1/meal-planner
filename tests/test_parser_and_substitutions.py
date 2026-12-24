@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from engine import apply_substitutions
-from models import Ingredient, Macros, Recipe
-from text_parser import parse_recipe_text
+from mealplanner.engine import apply_substitutions
+from mealplanner.models import Ingredient, Macros, Recipe
+from mealplanner.text_parser import parse_recipe_text
 
 FIXTURE = Path(__file__).parent / "fixtures" / "pasted_recipe_page.txt"
 

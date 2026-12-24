@@ -1,4 +1,4 @@
-from nutrition_db import macros_for, resolve_name
+from mealplanner.nutrition_db import macros_for, resolve_name
 
 
 def test_canonical_names_with_brackets_resolve_to_themselves():

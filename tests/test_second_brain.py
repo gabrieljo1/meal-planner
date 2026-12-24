@@ -3,9 +3,9 @@ from datetime import date
 
 import pytest
 
-import second_brain as sb
-from plan_day import build_week_plan
-from sample_recipes import sample_pools
+from mealplanner import second_brain as sb
+from mealplanner.plan_day import build_week_plan
+from mealplanner.sample_recipes import sample_pools
 
 EMPTY = {"breakfast": [], "lunch": [], "dinner": []}
 

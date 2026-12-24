@@ -15,7 +15,7 @@ this file — there's genuinely nowhere for it to point.
 import time
 import uuid
 
-from models import Recipe
+from .models import Recipe
 
 _FIELD_TO_DOC_KEY = {"calories": "calories", "protein_g": "protein", "carbs_g": "carbs",
                      "fat_g": "fat", "fibre_g": "fibre"}

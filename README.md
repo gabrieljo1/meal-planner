@@ -29,17 +29,17 @@ flowchart TD
     P --> G{Score recipe combos\nprotein · fibre · fat · plants}
     G --> H[Pick sides to close gaps\nsides.py]
     H --> J[Shopping list\nstore_prices.py + store_split.py]
-    J --> CLI[Command line\nplan_day.py]
+    J --> CLI[Command line\npython -m mealplanner]
     J --> GUI[Local GUI\napp.py]
 ```
 
 The planner scores every combination of breakfast, lunch and dinner candidates with a linear cost over macro shortfalls, fat overage, fermented-food presence and plant-food diversity. Sides (yoghurt, nuts, pulses) are added after recipe selection to close any remaining protein or fibre gap, so a recipe's one-off specialty ingredients can't be "undone" by a side dish.
 
-`build_week_plan()` returns the plan as plain data. The command line prints it and the GUI shows it in tables, so both use exactly the same logic.
+All the logic lives in the `mealplanner/` package (`app.py` at the top level is only the GUI). `build_week_plan()` returns the plan as plain data. The command line prints it and the GUI shows it in tables, so both use exactly the same logic.
 
 ## Results
 
-From `python plan_day.py --sample --start 2027-01-04` (run 21 Dec 2026, bodyweight 75 kg, default 3-day batches), output in [docs/sample-week.txt](docs/sample-week.txt):
+From `python -m mealplanner plan --sample --start 2027-01-04` (run 21 Dec 2026, bodyweight 75 kg, default 3-day batches), output in [docs/sample-week.txt](docs/sample-week.txt):
 
 | Measure | Result |
 |---|---|
@@ -88,18 +88,22 @@ In the app, pick **Sample recipes** and press **Plan my week**. The **Check a re
 **Command line:**
 
 ```bash
-python plan_day.py --sample          # plan a week from the sample recipes, offline, nothing saved
-python plan_day.py                   # plan from your own fetched recipes (below)
-python plan_day.py --days 1          # today only
-python plan_day.py --weight-kg 80    # override bodyweight for targets
-python main.py tests/fixtures/pasted_recipe_page.txt   # check one recipe's swaps
+python -m mealplanner                          # list the commands
+python -m mealplanner plan --sample            # plan a week from the sample recipes, offline, nothing saved
+python -m mealplanner plan                     # plan from your own fetched recipes (below)
+python -m mealplanner plan --days 1            # today only
+python -m mealplanner plan --weight-kg 80      # override bodyweight for targets
+python -m mealplanner check tests/fixtures/pasted_recipe_page.txt   # check one recipe's swaps
+python -m mealplanner prices                   # show cached store prices
 ```
+
+`pip install .` also installs a `mealplanner` command, so `mealplanner plan --sample` works from any folder. The planner keeps its runtime files (daily log, price cache, fetched recipes) in the project folder; set `MEALPLANNER_DATA` to keep them somewhere else.
 
 To build your own recipe pool from a listing page (this fetches from the web, politely):
 
 ```bash
-python discover.py https://www.recipetineats.com/category/breakfast/ --limit 10 --out-dir discovered_breakfast
-python rota.py --slot dinner         # or let the rota pick categories for you
+python -m mealplanner discover https://www.recipetineats.com/category/breakfast/ --limit 10 --out-dir discovered_breakfast
+python -m mealplanner rota --slot dinner       # or let the rota pick categories for you
 ```
 
 **Second brain recipes:** the app can also plan from recipes saved from videos into an Obsidian vault. Pick **Second brain recipes** in the sidebar. They're read from `SecondBrain/Recipes` in your home folder, or from the folder in the `SECOND_BRAIN_RECIPES` environment variable. Each recipe is one `.json` file:
@@ -121,7 +125,7 @@ python rota.py --slot dinner         # or let the rota pick categories for you
 - A recipe with no title, meal, servings or ingredients, or with an ingredient that has no amount, is left out and listed with what's missing. Only salt, pepper and water can go without an amount, and they're then left off the shopping list.
 - The files are read in place and never copied here.
 
-Fetched recipes stay on your computer (the `discovered_*` folders are git-ignored) and aren't redistributed. Edit `config.py` to set your bodyweight.
+Fetched recipes stay on your computer (the `discovered_*` folders are git-ignored) and aren't redistributed. Edit `mealplanner/config.py` to set your default bodyweight.
 
 **Tests:**
 
@@ -135,7 +139,7 @@ ruff check .
 
 - The GUI only listens on `localhost` (set in `.streamlit/config.toml`), so other devices can't open it, and Streamlit's usage statistics are switched off.
 - It makes no web requests unless you tick **Look up live prices** or press **Fetch recipe from URL**. Nothing is written to your history unless you tick **Remember this plan**.
-- Inputs are checked twice: by the widget limits and again in `gui_logic.py` (bodyweight 35–250 kg, 1–14 days, 1–7 days per batch, pasted text up to 20,000 characters).
+- Inputs are checked twice: by the widget limits and again in `mealplanner/gui_logic.py` (bodyweight 35–250 kg, 1–14 days, 1–7 days per batch, pasted text up to 20,000 characters).
 - URL fetching accepts only `https://` links to a public host name (no IP addresses, `localhost`, odd ports or credentials in the URL), and checks the site's `robots.txt` first.
 - Second brain recipe files are treated as untrusted too: file size, text length and every number are checked, and characters that would render as Markdown (links, or images loaded from the web) are removed.
 - Recipe text from the web is treated as untrusted. It's shown as plain text or in tables, never as HTML, and the CSV download neutralises cells a spreadsheet would run as formulas.
@@ -174,7 +178,6 @@ A dinner batch still in progress from a previous plan fills the first dinner blo
 
 ## Roadmap
 
-- Move the modules into a `mealplanner/` package with a single entry point.
 - `robots.txt` checks in the command-line discovery tools.
 - Let the GUI fetch a category of recipes, with the same politeness limits as the CLI.
 

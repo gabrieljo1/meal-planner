@@ -1,8 +1,6 @@
 import pytest
 
-import diet_tracker
-import plan_day
-import store_prices
+from mealplanner import diet_tracker, plan_day, store_prices
 
 
 @pytest.fixture(autouse=True)

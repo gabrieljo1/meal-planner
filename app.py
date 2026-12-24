@@ -11,16 +11,14 @@ unless you tick "Remember this plan".
 
 import streamlit as st
 
-import config
-import gui_logic as g
-import second_brain
-import store_split
-from engine import apply_substitutions
-from fork_and_shop import build_shopping_list, propose_fork_variants
-from plan_day import _fmt_amount, build_week_plan, price_label, price_shopping_list
-from sample_recipes import sample_pools
-from targets import compare_to_targets
-from text_parser import parse_recipe_text
+from mealplanner import config, second_brain, store_split
+from mealplanner import gui_logic as g
+from mealplanner.engine import apply_substitutions
+from mealplanner.fork_and_shop import build_shopping_list, propose_fork_variants
+from mealplanner.plan_day import _fmt_amount, build_week_plan, price_label, price_shopping_list
+from mealplanner.sample_recipes import sample_pools
+from mealplanner.targets import compare_to_targets
+from mealplanner.text_parser import parse_recipe_text
 
 st.set_page_config(page_title="Meal planner", page_icon=":material/restaurant:", layout="wide")
 
@@ -189,7 +187,7 @@ def show_recipe_check(weight_kg: float):
                              "or it couldn't be read. Paste the page text instead.")
                 else:
                     try:
-                        from web_scraper import fetch_recipe_from_url
+                        from mealplanner.web_scraper import fetch_recipe_from_url
                         recipe = fetch_recipe_from_url(url)
                     except Exception as e:   # network trouble or a page with no recipe data
                         st.error(f"Couldn't read a recipe from that page ({type(e).__name__}). "

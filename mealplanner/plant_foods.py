@@ -6,7 +6,7 @@ fruits, legumes, whole grains, nuts, seeds, and herbs do (per the
 American Gut Project distinction discussed then: it's about distinct
 plant SOURCES, not fibre grams).
 """
-from nutrition_db import KNOWN_WITHOUT_NUTRITION, resolve_name
+from .nutrition_db import KNOWN_WITHOUT_NUTRITION, resolve_name
 
 PLANT_FOODS = {
     # grains / starches

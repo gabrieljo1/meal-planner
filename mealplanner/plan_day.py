@@ -1,6 +1,6 @@
 """
-python plan_day.py                  (plans the next 7 days + one weekly shop)
-python plan_day.py --days 1          (just today)
+python -m mealplanner plan          (plans the next 7 days + one weekly shop)
+python -m mealplanner plan --days 1  (just today)
 
 Plans a whole week at once, so the shopping can be done in one go:
   - every slot — breakfast, lunch and dinner — is batch-repeated: the
@@ -32,18 +32,16 @@ import os
 import re
 from datetime import date, timedelta
 
-import config
-import simplicity
-import store_prices
-import store_split
-from diet_tracker import check_day, day_totals, served_titles
-from nutrition_db import UNIT_TO_GRAMS, resolve_name
-from plant_foods import is_fermented, plant_foods_in_recipe
-from rota import run_rota
-from sides import pick_sides
-from targets import MissingWeight, daily_targets
+from . import config, simplicity, store_prices, store_split
+from .diet_tracker import check_day, day_totals, served_titles
+from .nutrition_db import UNIT_TO_GRAMS, resolve_name
+from .paths import DATA_DIR
+from .plant_foods import is_fermented, plant_foods_in_recipe
+from .rota import run_rota
+from .sides import pick_sides
+from .targets import MissingWeight, daily_targets
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = DATA_DIR
 DINNER_BATCH_STATE_PATH = os.path.join(HERE, "dinner_batch_state.json")
 WEEKLY_PLAN_PATH = os.path.join(HERE, "weekly_plan.json")
 
@@ -208,7 +206,7 @@ def plan_week(days: int, block_days: dict[str, int], weight_kg: float | None,
             if not cands:
                 if current[slot] is None:
                     raise RuntimeError(
-                        f"No {slot} recipe available at all — try: python rota.py --slot {slot} --limit 5")
+                        f"No {slot} recipe available at all — try: python -m mealplanner rota --slot {slot} --limit 5")
                 print(f"[{slot}] pool ran out — repeating {current[slot]['title']} for longer.")
                 cands = [current[slot]]
             else:
@@ -419,7 +417,7 @@ def price_label(line: dict, prices: dict, store: str) -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Plan the next N days (default a week) and one shopping list for them.")
+    ap = argparse.ArgumentParser(prog="mealplanner plan", description="Plan the next N days (default a week) and one shopping list for them.")
     ap.add_argument("--days", type=int, default=7, help="how many days to plan (default 7)")
     ap.add_argument("--start", type=date.fromisoformat, default=None,
                      help="first day of the plan, YYYY-MM-DD (default today)")
@@ -445,7 +443,7 @@ def main():
                   "dinner": args.dinner_batch_days}
     pools = None
     if args.sample:
-        from sample_recipes import sample_pools
+        from .sample_recipes import sample_pools
         pools = sample_pools()
     week = build_week_plan(start, args.days, block_days, args.whole_batches, args.weight_kg,
                            pools=pools, use_state=not args.sample)

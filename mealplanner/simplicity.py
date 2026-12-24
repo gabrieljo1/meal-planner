@@ -23,7 +23,7 @@ template recipes ("your favourite spice", "fat", "fruit") land in
 SPECIALTY; that slightly penalises those recipes, which is fair enough —
 they need shopping decisions the plan can't make for you.
 """
-from nutrition_db import resolve_name
+from .nutrition_db import resolve_name
 
 STAPLE = "staple"
 EVERYDAY = "everyday"

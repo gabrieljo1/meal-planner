@@ -14,14 +14,14 @@ import re
 import unicodedata
 from pathlib import Path
 
-from diet_tracker import served_titles
-from engine import apply_substitutions
-from fork_and_shop import propose_fork_variants
-from gui_logic import SLOTS, load_saved_pools
-from models import Ingredient, Macros, Recipe
-from nutrition_db import UNIT_TO_GRAMS
-from recipe_log_bridge import to_recipe_log_dict
-from sample_recipes import sample_pools
+from .diet_tracker import served_titles
+from .engine import apply_substitutions
+from .fork_and_shop import propose_fork_variants
+from .gui_logic import SLOTS, load_saved_pools
+from .models import Ingredient, Macros, Recipe
+from .nutrition_db import UNIT_TO_GRAMS
+from .recipe_log_bridge import to_recipe_log_dict
+from .sample_recipes import sample_pools
 
 MIN_PER_MEAL = 3
 MAX_FILE_BYTES = 200_000

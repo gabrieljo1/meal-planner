@@ -1,6 +1,6 @@
 """
 Usage:
-    python main.py tests/fixtures/pasted_recipe_page.txt --source "https://..." \
+    python -m mealplanner check tests/fixtures/pasted_recipe_page.txt --source "https://..." \
         --critical cheese \
         --export out.json
 
@@ -12,15 +12,15 @@ import argparse
 import json
 import sys
 
-from engine import apply_substitutions, print_report
-from fork_and_shop import build_shopping_list, propose_fork_variants
-from recipe_log_bridge import to_recipe_log_dict
-from targets import print_target_comparison
-from text_parser import parse_recipe_text
+from .engine import apply_substitutions, print_report
+from .fork_and_shop import build_shopping_list, propose_fork_variants
+from .recipe_log_bridge import to_recipe_log_dict
+from .targets import print_target_comparison
+from .text_parser import parse_recipe_text
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Run a recipe through the meal-planner engine.")
+    ap = argparse.ArgumentParser(prog="mealplanner check", description="Run a recipe through the meal-planner engine.")
     ap.add_argument("recipe_file", help="path to a text file of recipe content (pasted or fetched)")
     ap.add_argument("--source", default="", help="original URL, for reference")
     ap.add_argument("--critical", action="append", default=[],

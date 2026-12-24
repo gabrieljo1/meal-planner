@@ -11,7 +11,7 @@ a recipe ingredient. Side docs use the same shape as recipe-log docs
 ("title", "ingredients", "macros") so diet_tracker.day_totals() sums them
 unchanged.
 """
-from nutrition_db import macros_for
+from .nutrition_db import macros_for
 
 # (label, canonical ingredient, amount, unit)
 SIDES = [

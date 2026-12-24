@@ -20,8 +20,8 @@ Per item:
 """
 import math
 
-import simplicity
-from nutrition_db import UNIT_TO_GRAMS, resolve_name
+from . import simplicity
+from .nutrition_db import UNIT_TO_GRAMS, resolve_name
 
 SAINSBURYS = "sainsburys"
 ASDA = "asda"

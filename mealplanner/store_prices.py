@@ -23,8 +23,8 @@ Prices are cached per item in store_prices.json and refreshed when older
 than CACHE_DAYS, only for items actually on this week's list — a weekly
 plan refreshes ~20-30 items, 2 polite requests each.
 
-    python store_prices.py refresh          # refresh every mapped item now
-    python store_prices.py show             # what's cached, and how old
+    python -m mealplanner prices refresh    # refresh every mapped item now
+    python -m mealplanner prices            # what's cached, and how old
 """
 import json
 import os
@@ -33,7 +33,9 @@ import sys
 import time
 from datetime import date
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+from .paths import DATA_DIR
+
+HERE = DATA_DIR
 CACHE_PATH = os.path.join(HERE, "store_prices.json")
 MANUAL_PATH = os.path.join(HERE, "manual_prices.json")
 
@@ -300,7 +302,7 @@ def ensure_manual_template():
             }, f, indent=2)
 
 
-if __name__ == "__main__":
+def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
     if cmd == "refresh":
         refresh(max_age_days=0)
@@ -315,3 +317,7 @@ if __name__ == "__main__":
             print(f"  {k:35s} {v['fetched']}  " + " | ".join(
                 f"{s} £{v[s]['pack_price']:.2f} ({v[s]['product'][:30]})" if v.get(s) else f"{s} n/a"
                 for s in STORES))
+
+
+if __name__ == "__main__":
+    main()

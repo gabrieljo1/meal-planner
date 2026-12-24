@@ -25,7 +25,9 @@ from datetime import date, timedelta
 from urllib import robotparser
 from urllib.parse import urlparse
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+from .paths import DATA_DIR
+
+HERE = DATA_DIR   # where discovered_<slot>/ folders are
 SLOTS = ("breakfast", "lunch", "dinner")
 
 # input limits (the planner itself has no upper bounds)

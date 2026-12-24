@@ -10,7 +10,7 @@ mentions, an explicit "assemble/stuff/top" stage that happens per-portion
 rather than in the shared pot). Good enough to bootstrap; replace with
 something smarter once there's a corpus of recipes to test it against.
 """
-from models import Recipe
+from .models import Recipe
 
 FREEZE_REHEAT_SIGNALS = [
     "freeze", "freezer", "reheat", "thaw",

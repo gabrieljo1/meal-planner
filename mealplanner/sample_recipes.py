@@ -8,7 +8,7 @@ figures. They are estimated from this project's own ingredient table
 (nutrition_db.macros_for), so every macro field is flagged as estimated,
 and ingredients the table doesn't know (stock, lemon, herbs) count as zero.
 """
-from nutrition_db import macros_for
+from .nutrition_db import macros_for
 
 SOURCE = "sample recipe written for this repo (macros estimated from nutrition_db)"
 

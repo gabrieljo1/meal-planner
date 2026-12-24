@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from models import Recipe
-from nutrition_db import resolve_name
+from .models import Recipe
+from .nutrition_db import resolve_name
 
 
 @dataclass

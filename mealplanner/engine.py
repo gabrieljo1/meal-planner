@@ -1,7 +1,7 @@
-from batch_classifier import classify
-from models import Macros, Recipe
-from nutrition_db import macros_for
-from substitutions import find_rule
+from .batch_classifier import classify
+from .models import Macros, Recipe
+from .nutrition_db import macros_for
+from .substitutions import find_rule
 
 
 def apply_substitutions(recipe: Recipe) -> dict:

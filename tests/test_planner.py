@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-import plan_day
-from plan_day import build_week_plan, combine_shopping_list, price_shopping_list
-from sample_recipes import sample_pools
+from mealplanner import plan_day
+from mealplanner.plan_day import build_week_plan, combine_shopping_list, price_shopping_list
+from mealplanner.sample_recipes import sample_pools
 
 START = date(2027, 1, 4)   # a Monday
 
@@ -89,7 +89,7 @@ def test_empty_pool_raises_a_clear_error():
 
 def test_cli_sample_mode_runs_offline():
     root = Path(__file__).resolve().parent.parent
-    out = subprocess.run([sys.executable, "plan_day.py", "--sample", "--start", "2027-01-04", "--days", "3"],
+    out = subprocess.run([sys.executable, "-m", "mealplanner", "plan", "--sample", "--start", "2027-01-04", "--days", "3"],
                          cwd=root, capture_output=True, text=True, encoding="utf-8",
                          env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=120)
     assert out.returncode == 0, out.stderr

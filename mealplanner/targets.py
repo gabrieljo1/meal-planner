@@ -5,8 +5,8 @@ research session. No calorie target is computed here — that needs a TDEE
 estimate (activity level, height, age), which nothing in this project has
 gathered, so it's left out rather than invented.
 """
-import config
-from models import Macros
+from . import config
+from .models import Macros
 
 
 class MissingWeight(Exception):

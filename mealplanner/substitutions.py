@@ -9,7 +9,7 @@ README for why.
 from dataclasses import dataclass
 from typing import Optional
 
-from nutrition_db import resolve_name
+from .nutrition_db import resolve_name
 
 
 @dataclass

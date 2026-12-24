@@ -452,7 +452,7 @@ _EACH_BY_VARIETY = {
 def macros_for(name: str, amount: float, unit: str):
     """Return a Macros object for amount+unit of the given ingredient name,
     or None if the ingredient isn't in the table."""
-    from models import Macros
+    from .models import Macros
 
     raw_name, name = name, resolve_name(name)
 

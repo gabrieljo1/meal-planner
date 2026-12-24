@@ -25,10 +25,10 @@ import os
 import time
 from urllib.parse import urljoin, urlparse
 
-from engine import apply_substitutions
-from fork_and_shop import propose_fork_variants
-from recipe_log_bridge import to_recipe_log_dict
-from web_scraper import fetch_recipe_from_url
+from .engine import apply_substitutions
+from .fork_and_shop import propose_fork_variants
+from .recipe_log_bridge import to_recipe_log_dict
+from .web_scraper import fetch_recipe_from_url
 
 EXCLUDE_PATH_HINTS = [
     "/category/", "/tag/", "/page/", "/author/", "/about", "/contact",
@@ -147,8 +147,8 @@ def run_discovery(listing_url: str, limit: int = 10, require_batch_suitable: boo
     return {"kept": kept, "skipped": skipped, "failed": failed, "attempted": attempted}
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Discover and fetch recipes from a listing page, unattended.")
+def main():
+    ap = argparse.ArgumentParser(prog="mealplanner discover", description="Discover and fetch recipes from a listing page, unattended.")
     ap.add_argument("listing_url", help="a category/listing page URL to pull recipe links from")
     ap.add_argument("--limit", type=int, default=10, help="max recipes to fetch (default 10)")
     ap.add_argument("--all", action="store_true", help="keep every recipe, not just batch-suitable ones")
@@ -166,3 +166,7 @@ if __name__ == "__main__":
         out_dir=args.out_dir,
         critical=args.critical,
     )
+
+
+if __name__ == "__main__":
+    main()

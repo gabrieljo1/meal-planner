@@ -1,5 +1,5 @@
 """
-python rota.py --slot dinner    (or breakfast, or lunch)
+python -m mealplanner rota --slot dinner    (or breakfast, or lunch)
 
 No link, no mood decision. Works through that slot's fixed category
 rotation (see meal_sources.py), remembers every recipe URL it's already
@@ -10,8 +10,9 @@ import argparse
 import json
 import os
 
-from discover import run_discovery
-from meal_sources import SLOTS
+from .discover import run_discovery
+from .meal_sources import SLOTS
+from .paths import DATA_DIR
 
 
 def load_state(state_path: str) -> dict:
@@ -32,8 +33,8 @@ def run_rota(slot: str, cycles: int = 1, limit_per_cycle: int = 3,
         raise ValueError(f"Unknown slot '{slot}' — must be one of {list(SLOTS)}")
     cfg = SLOTS[slot]
     categories = cfg["categories"]
-    state_path = os.path.join(os.path.dirname(__file__), cfg["state_file"])
-    out_dir = out_dir or f"discovered_{slot}"
+    state_path = os.path.join(DATA_DIR, cfg["state_file"])
+    out_dir = out_dir or os.path.join(DATA_DIR, f"discovered_{slot}")
 
     state = load_state(state_path)
     seen = set(state.get("seen_urls", []))
@@ -68,8 +69,8 @@ def run_rota(slot: str, cycles: int = 1, limit_per_cycle: int = 3,
     return total_kept
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Rotate through a meal slot's sources and fetch new recipes, unattended.")
+def main():
+    ap = argparse.ArgumentParser(prog="mealplanner rota", description="Rotate through a meal slot's sources and fetch new recipes, unattended.")
     ap.add_argument("--slot", choices=list(SLOTS.keys()), default="dinner")
     ap.add_argument("--cycles", type=int, default=1,
                      help="how many categories to pull from this run (default 1)")
@@ -81,3 +82,7 @@ if __name__ == "__main__":
 
     run_rota(slot=args.slot, cycles=args.cycles, limit_per_cycle=args.limit,
               out_dir=args.out_dir, delay_s=args.delay)
+
+
+if __name__ == "__main__":
+    main()

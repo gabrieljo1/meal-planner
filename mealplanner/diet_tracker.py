@@ -17,13 +17,14 @@ import json
 import os
 from datetime import date
 
-import config
-from models import Macros
-from plant_foods import is_fermented, plant_foods_in_recipe
-from targets import MissingWeight, daily_targets
+from . import config
+from .models import Macros
+from .paths import DATA_DIR
+from .plant_foods import is_fermented, plant_foods_in_recipe
+from .targets import MissingWeight, daily_targets
 
-DIVERSITY_STATE_PATH = os.path.join(os.path.dirname(__file__), "diversity_state.json")
-DAILY_LOG_PATH = os.path.join(os.path.dirname(__file__), "daily_log.json")
+DIVERSITY_STATE_PATH = os.path.join(DATA_DIR, "diversity_state.json")
+DAILY_LOG_PATH = os.path.join(DATA_DIR, "daily_log.json")
 
 
 def _load_json(path: str, default):

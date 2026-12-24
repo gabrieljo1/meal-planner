@@ -24,4 +24,4 @@ jobs:
       - run: ruff check .
       - run: pytest -q
       - name: Sample plan runs offline
-        run: python plan_day.py --sample --start 2027-01-04 --days 3
+        run: python -m mealplanner plan --sample --start 2027-01-04 --days 3

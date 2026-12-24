@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-import gui_logic as g
-from plan_day import build_week_plan
-from sample_recipes import sample_pools
+from mealplanner import gui_logic as g
+from mealplanner.plan_day import build_week_plan
+from mealplanner.sample_recipes import sample_pools
 
 TODAY = date(2027, 1, 4)
 

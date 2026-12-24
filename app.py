@@ -13,6 +13,7 @@ import streamlit as st
 
 import config
 import gui_logic as g
+import second_brain
 import store_split
 from engine import apply_substitutions
 from fork_and_shop import build_shopping_list, propose_fork_variants
@@ -24,15 +25,17 @@ from text_parser import parse_recipe_text
 st.set_page_config(page_title="Meal planner", page_icon=":material/restaurant:", layout="wide")
 
 SAMPLE, SAVED = "Sample recipes (works offline)", "My saved recipes (discovered_ folders)"
+SECOND_BRAIN = "Second brain recipes (saved from videos)"
 
 
 def sidebar_settings():
     with st.sidebar:
         st.header("Plan settings")
         with st.form("settings"):
-            source = st.radio("Recipes to plan from", (SAMPLE, SAVED),
+            source = st.radio("Recipes to plan from", (SAMPLE, SAVED, SECOND_BRAIN),
                               help="Sample recipes ship with the app. Saved recipes are the ones the "
-                                   "command-line tools fetched into discovered_breakfast/, _lunch/ and _dinner/.")
+                                   "command-line tools fetched into discovered_breakfast/, _lunch/ and _dinner/. "
+                                   "Second brain recipes are read from your vault's Recipes folder.")
             lo, hi = g.date_bounds()
             start = st.date_input("First day", value=g.default_start(), min_value=lo, max_value=hi,
                                   format="DD/MM/YYYY")
@@ -50,7 +53,7 @@ def sidebar_settings():
             live_prices = st.checkbox("Look up live prices (uses the internet)",
                                       help="Reads Sainsbury's and Asda prices from trolley.co.uk: about two "
                                            "polite requests per item, cached for a week. Off: cached prices only.")
-            remember = st.checkbox("Remember this plan (saved recipes only)",
+            remember = st.checkbox("Remember this plan (not for sample recipes)",
                                    help="Logs the planned days, so next week's plan won't repeat these "
                                         "recipes. Off: a preview that doesn't read or change your history.")
             submitted = st.form_submit_button("Plan my week", type="primary", width="stretch")
@@ -65,9 +68,12 @@ def make_plan(source, settings, live_prices, remember):
         for e in errors:
             st.error(e)
         return
-    use_state = source == SAVED and remember
+    use_state = source != SAMPLE and remember
+    own = None
     if source == SAMPLE:
         pools = sample_pools()
+    elif source == SECOND_BRAIN:
+        pools, own = second_brain.plan_pools(use_state)
     else:
         pools, warnings = g.load_saved_pools()
         for w in warnings:
@@ -87,7 +93,18 @@ def make_plan(source, settings, live_prices, remember):
         st.error(str(e))
         return
     st.session_state["result"] = {"week": week, "prices": prices, "shop": shop, "source": source,
-                                  "saved": use_state, "live_prices": live_prices}
+                                  "saved": use_state, "live_prices": live_prices, "second_brain": own}
+
+
+def show_second_brain(own):
+    for w in own["warnings"]:
+        st.warning(g.md_escape(w))
+    if own["notes"]:
+        st.info("\n\n".join(g.md_escape(n) for n in own["notes"]))
+    if own["left_out"]:
+        st.markdown("#### Left out of the plan")
+        st.write("These second brain recipes are incomplete. Fill in the gaps in their .json files to use them.")
+        st.table(own["left_out"], hide_index=True, alt="Recipes left out and what each one is missing")
 
 
 def show_cook(week):
@@ -243,6 +260,8 @@ def main():
             else:
                 st.caption("Preview only: your history wasn't read or changed.")
             show_cook(res["week"])
+            if res["second_brain"]:
+                show_second_brain(res["second_brain"])
         with tab_days:
             show_days(res["week"])
         with tab_shop:

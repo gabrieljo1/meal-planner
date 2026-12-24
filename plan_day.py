@@ -212,6 +212,8 @@ def plan_week(days: int, block_days: dict[str, int], weight_kg: float | None,
                 print(f"[{slot}] pool ran out — repeating {current[slot]['title']} for longer.")
                 cands = [current[slot]]
             else:
+                # second_brain.py's top-ups wait until its own recipes run out
+                cands = [r for r in cands if not r.get("topUp")] or cands
                 # skip recipes needing several one-off specialty ingredients
                 # nothing else in the plan uses — unless that's all there is
                 selected = [b["doc"] for b in blocks]

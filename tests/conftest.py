@@ -27,4 +27,5 @@ def isolated_state(tmp_path, monkeypatch):
     monkeypatch.setattr(plan_day, "WEEKLY_PLAN_PATH", str(tmp_path / "weekly_plan.json"))
     monkeypatch.setattr(store_prices, "CACHE_PATH", str(tmp_path / "store_prices.json"))
     monkeypatch.setattr(store_prices, "MANUAL_PATH", str(tmp_path / "manual_prices.json"))
+    monkeypatch.setenv("SECOND_BRAIN_RECIPES", str(tmp_path / "second_brain"))   # never the real recipes
     return tmp_path

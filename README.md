@@ -19,6 +19,8 @@ Hitting nutrition targets (at least 1.8 g/kg protein, 30 g fibre, 0.8 g/kg fat a
 ```mermaid
 flowchart TD
     S[Sample recipes\nsample_recipes.py] --> P
+    V[Second brain recipes\nsecond_brain.py] --> C2[Check for gaps, then the same\nsubstitutions and macro estimates]
+    C2 --> P
     A[Recipe discovery\ndiscover.py, rota.py] --> B[Parse schema.org JSON-LD\nweb_scraper.py]
     B --> C[Ingredient substitutions\nengine.py]
     C --> D[Batch-suitability check\nbatch_classifier.py]
@@ -48,7 +50,7 @@ From `python plan_day.py --sample --start 2027-01-04` (run 21 Dec 2026, bodyweig
 
 Caveats: the 18 sample recipes were written for this repo and are fairly balanced to begin with, and their macros are estimated from the project's own ingredient table rather than published figures. The run is deterministic, so you should get the same numbers. Prices show as "no price" because the sample run makes no web requests.
 
-Tests: 52 pytest tests, all offline (run `pytest`). They cover the parser, substitutions, nutrition lookups, the week planner, the shopping list, the GUI's input checks, and the GUI itself through Streamlit's AppTest.
+Tests: 88 pytest tests, all offline (run `pytest`). They cover the parser, substitutions, nutrition lookups, the week planner, the shopping list, the second brain recipes (with made-up ones), the GUI's input checks, and the GUI itself through Streamlit's AppTest.
 
 ## Tech stack
 
@@ -100,6 +102,25 @@ python discover.py https://www.recipetineats.com/category/breakfast/ --limit 10 
 python rota.py --slot dinner         # or let the rota pick categories for you
 ```
 
+**Second brain recipes:** the app can also plan from recipes saved from videos into an Obsidian vault. Pick **Second brain recipes** in the sidebar. They're read from `SecondBrain/Recipes` in your home folder, or from the folder in the `SECOND_BRAIN_RECIPES` environment variable. Each recipe is one `.json` file:
+
+```json
+{
+  "title": "Bean bowl",
+  "meal": "lunch",
+  "servings": 2,
+  "ingredients": [{"name": "black beans", "amount": 240, "unit": "g"}],
+  "method": ["Warm the beans"],
+  "macros_per_serving": {"calories": 400, "protein": null, "carbs": null, "fat": null, "fibre": null},
+  "source_url": "https://www.example.com/bean-bowl"
+}
+```
+
+- Units are `g`, `kg`, `oz`, `lb`, `ml`, `l`, `tsp`, `tbsp`, `cup` and `each`. Stated macros are kept, and any that are `null` are estimated from the ingredients.
+- These recipes are always used first. If a meal has fewer than 3, it's topped up to 3 from your fetched recipes, or from the samples if there are none, and the app says so.
+- A recipe with no title, meal, servings or ingredients, or with an ingredient that has no amount, is left out and listed with what's missing. Only salt, pepper and water can go without an amount, and they're then left off the shopping list.
+- The files are read in place and never copied here.
+
 Fetched recipes stay on your computer (the `discovered_*` folders are git-ignored) and aren't redistributed. Edit `config.py` to set your bodyweight.
 
 **Tests:**
@@ -116,6 +137,7 @@ ruff check .
 - It makes no web requests unless you tick **Look up live prices** or press **Fetch recipe from URL**. Nothing is written to your history unless you tick **Remember this plan**.
 - Inputs are checked twice: by the widget limits and again in `gui_logic.py` (bodyweight 35–250 kg, 1–14 days, 1–7 days per batch, pasted text up to 20,000 characters).
 - URL fetching accepts only `https://` links to a public host name (no IP addresses, `localhost`, odd ports or credentials in the URL), and checks the site's `robots.txt` first.
+- Second brain recipe files are treated as untrusted too: file size, text length and every number are checked, and characters that would render as Markdown (links, or images loaded from the web) are removed.
 - Recipe text from the web is treated as untrusted. It's shown as plain text or in tables, never as HTML, and the CSV download neutralises cells a spreadsheet would run as formulas.
 
 ## Engineering notes

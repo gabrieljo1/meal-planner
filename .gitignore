@@ -16,6 +16,10 @@ discovered_lunch/
 discovered_dinner/
 discovered_*/
 
+# Second brain recipes are read from the vault. Never commit a copy.
+/Recipes/
+/second_brain_recipes/
+
 # Python
 venv/
 .venv/

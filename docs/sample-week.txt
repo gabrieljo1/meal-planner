@@ -1,0 +1,125 @@
+
+================================================================
+Plan: Mon 04 Jan – Sun 10 Jan
+================================================================
+
+What to cook (same recipe for each block of days):
+  Breakfast Mon–Wed  Spinach and pepper egg muffins  — make 3 of its 4 servings
+                     5 ingredients · specialty: none
+  Breakfast Thu–Fri  Peanut butter apple porridge  — make 2 of its 4 servings
+                     4 ingredients · specialty: none
+  Breakfast Sat–Sun  Banana overnight oats  — make 2 of its 4 servings
+                     5 ingredients · specialty: none
+  Lunch     Mon–Wed  Chicken, broccoli and brown rice bowls  — make 3 of its 4 servings
+                     5 ingredients · specialty: none
+  Lunch     Thu–Fri  Tuna and bean wholewheat pasta  — make 2 of its 4 servings
+                     6 ingredients · specialty: none
+  Lunch     Sat–Sun  Lentil and carrot soup  — make 2 of its 4 servings
+                     6 ingredients · specialty: none
+  Dinner    Mon–Wed  Turkey and mushroom bolognese  — make 3 of its 6 servings
+                     6 ingredients · specialty: none
+  Dinner    Thu–Fri  Chicken, sweet potato and kale stew  — make 2 of its 6 servings
+                     5 ingredients · specialty: none
+  Dinner    Sat–Sun  Lentil and beef cottage pie  — make 2 of its 6 servings
+                     6 ingredients · specialty: none
+
+Day by day:
+  Mon 04 Jan  B: Spinach and pepper egg muffins
+              L: Chicken, broccoli and brown rice bowls
+              D: Turkey and mushroom bolognese
+              + Lentils, cooked (150g), Cottage cheese (150g), Almonds (30g), Edamame (150g)
+              1980 kcal · protein 120% · fibre 145% · fat 108% of min · fermented yes
+  Tue 05 Jan  B: Spinach and pepper egg muffins
+              L: Chicken, broccoli and brown rice bowls
+              D: Turkey and mushroom bolognese
+              + Lentils, cooked (150g), Cottage cheese (150g), Almonds (30g), Edamame (150g)
+              1980 kcal · protein 120% · fibre 145% · fat 108% of min · fermented yes
+  Wed 06 Jan  B: Spinach and pepper egg muffins
+              L: Chicken, broccoli and brown rice bowls
+              D: Turkey and mushroom bolognese
+              + Lentils, cooked (150g), Cottage cheese (150g), Almonds (30g), Edamame (150g)
+              1980 kcal · protein 120% · fibre 145% · fat 108% of min · fermented yes
+  Thu 07 Jan  B: Peanut butter apple porridge
+              L: Tuna and bean wholewheat pasta
+              D: Chicken, sweet potato and kale stew
+              + Cottage cheese (150g), Almonds (30g), Edamame (150g)
+              2006 kcal · protein 119% · fibre 145% · fat 104% of min · fermented yes
+  Fri 08 Jan  B: Peanut butter apple porridge
+              L: Tuna and bean wholewheat pasta
+              D: Chicken, sweet potato and kale stew
+              + Cottage cheese (150g), Almonds (30g), Edamame (150g)
+              2006 kcal · protein 119% · fibre 145% · fat 104% of min · fermented yes
+  Sat 09 Jan  B: Banana overnight oats
+              L: Lentil and carrot soup
+              D: Lentil and beef cottage pie
+              + Grilled chicken breast (150g raw), Almonds (30g), Boiled eggs (2), Edamame (150g)
+              2241 kcal · protein 130% · fibre 218% · fat 104% of min · fermented yes
+  Sun 10 Jan  B: Banana overnight oats
+              L: Lentil and carrot soup
+              D: Lentil and beef cottage pie
+              + Grilled chicken breast (150g raw), Almonds (30g), Boiled eggs (2), Edamame (150g)
+              2241 kcal · protein 130% · fibre 218% · fat 104% of min · fermented yes
+
+Week: targets met on 7/7 days · fermented food on 7/7 days · 25 distinct plant foods (target 25-30/week)
+  * Spinach and pepper egg muffins: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Chicken, broccoli and brown rice bowls: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Turkey and mushroom bolognese: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Peanut butter apple porridge: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Tuna and bean wholewheat pasta: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Chicken, sweet potato and kale stew: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Banana overnight oats: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Lentil and carrot soup: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+  * Lentil and beef cottage pie: publisher gave no calories/protein/fibre/fat/carbs figure — estimated from ingredients
+
+================================================================
+Shopping list for the week
+================================================================
+(everything the week needs — skip whatever you already have in)
+(recipes scaled to the servings you'll eat — scale them the same way when cooking)
+Price data: no price data for 37 — fresh/long-life heuristic only
+  [c] same product priced at both stores · [c~] each store's cheapest listed product, not like-for-like (basket estimate only) · [d] your manual table
+
+--- Sainsbury's (in person) — 37 items ---
+  - 10 each eggs   [no price] · fresh
+  - 125 g spinach, raw   [no price] · fresh produce / unidentified
+  - 112 g red capsicum (bell pepper)   [no price] · fresh produce / unidentified
+  - 72 g cheddar-style cheese, shredded   [no price] · fresh
+  - 280 g wholemeal bread   [no price] · fresh
+  - 975 g chicken breast, raw   [no price] · fresh
+  - 450 g brown rice, cooked   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 300 g broccoli, raw   [no price] · fresh produce / unidentified
+  - 2.25 tbsp soy sauce   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 2 each garlic   [no price] · fresh produce / unidentified
+  - 375 g turkey mince, raw   [no price] · fresh
+  - 1067 g tinned chopped tomatoes   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 350 g carrot, raw   [no price] · fresh produce / unidentified
+  - 125 g mushroom, raw   [no price] · fresh produce / unidentified
+  - 2 each onion   [no price] · fresh produce / unidentified
+  - 400 g wholewheat pasta, dry   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 200 g oats, dry   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 600 ml semi-skimmed milk   [no price] · fresh
+  - 30 g peanut butter   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 1 each apple   [no price] · fresh produce / unidentified
+  - 220 g tuna, canned in water, drained   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 120 g kidney beans, canned, drained   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 100 g tomato, raw   [no price] · fresh produce / unidentified
+  - 1 tbsp olive oil   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 300 g sweet potato, boiled   [no price] · fresh produce / unidentified
+  - 67 g kale, raw   [no price] · fresh produce / unidentified
+  - 160 g chickpeas, canned, drained   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 250 g greek yoghurt, low fat   [no price] · fresh
+  - 1 each banana   [no price] · fresh produce / unidentified
+  - 230 g almonds   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 1117 g lentils, cooked   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 1 each chicken stock   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 133 g beef mince, 5% fat, raw   [no price] · fresh
+  - 100 g peas, frozen   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+  - 400 g white potato, boiled   [no price] · fresh produce / unidentified
+  - 750 g cottage cheese   [no price] · fresh
+  - 1050 g edamame, cooked   [no price] · moved: Asda basket ~£8.75 is under the £40 minimum
+
+--- Asda (deliver) — 0 items ---
+
+No Asda order this week: the delivery portion came to ~£8.75, under Asda's £40 minimum — everything is on the Sainsbury's list.
+
+Sample plan: nothing was logged or saved.

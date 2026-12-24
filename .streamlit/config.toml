@@ -1,0 +1,20 @@
+# Local-only settings for the meal planner GUI (streamlit run app.py)
+
+[server]
+# only this computer can open the app; other devices on your network can't
+address = "localhost"
+port = 8501
+# Streamlit's defaults, written out so they aren't switched off by accident
+enableXsrfProtection = true
+enableCORS = true
+# the app takes no file uploads
+maxUploadSize = 1
+
+[browser]
+# don't send usage statistics to Streamlit
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[client]
+# hide developer menu items from the toolbar
+toolbarMode = "minimal"

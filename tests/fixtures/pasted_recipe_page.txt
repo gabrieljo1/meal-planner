@@ -1,0 +1,58 @@
+## Weeknight Chicken and Bean Chilli
+
+Written for this repo's tests: an original recipe laid out the way text
+pasted from a recipe website usually looks (checkbox marks, dual units,
+notes in brackets, a nutrition panel at the end).
+
+Servings 6
+
+### Ingredients
+
+- [ ] ▢
+
+2 tbsp olive oil
+
+- [ ] ▢
+
+1 onion , diced
+
+- [ ] ▢
+
+3 garlic cloves , crushed
+
+- [ ] ▢
+
+700g / 1.5 lb chicken breast , diced (Note 1)
+
+- [ ] ▢
+
+1 red capsicum/bell pepper , chopped
+
+- [ ] ▢
+
+2 x 400g / 14 oz cans kidney beans , drained
+
+- [ ] ▢
+
+400g/14oz canned tomatoes
+
+- [ ] ▢
+
+2 1/2 cups white rice , cooked (to serve)
+
+- [ ] ▢
+
+1 cup cheese , shredded (optional, to serve)
+
+Cook Mode
+
+### Instructions
+
+- **Soften** – Heat the oil and cook the onion and garlic for 3 minutes.
+- **Brown** – Add the chicken and cook until no longer pink.
+- **Simmer** – Add pepper, beans and tomatoes, then simmer for 20 minutes.
+- **Serve** – Spoon over rice and top with cheese.
+
+### Nutrition
+
+Calories: 520cal | Carbohydrates: 55g | Protein: 45g | Fat: 11g | Fiber: 9g

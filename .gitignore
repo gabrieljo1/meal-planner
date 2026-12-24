@@ -1,0 +1,31 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# State and cache files (auto-generated at runtime — do not commit)
+daily_log.json
+weekly_plan.json
+dinner_batch_state.json
+rota_state_*.json
+diversity_state.json
+store_prices.json
+manual_prices.json
+discovered_breakfast/
+discovered_lunch/
+discovered_dinner/
+discovered_*/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Logs
+logs/
+*.log
